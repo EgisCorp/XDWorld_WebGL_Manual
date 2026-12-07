@@ -2,6 +2,42 @@
 
 ## - 업데이트 내역 -
 
+### 2.33.0 (2026/12/07)
+#### 1. 3D Tiles 클리핑 박스 지원
+- 3D Tiles 레이어에도 클리핑이 적용되도록 추가하였습니다.
+- 폴리곤은 객체 단위(`object.setClipping`)로 설정하지만, 3D Tiles는 타일이 시점에 따라 수시로 생성 · 해제되어 객체에 설정을 유지할 수 없으므로 레이어 단위로 적용합니다.
+```javascript
+layer.setTileClipping(true); // 3D Tiles 레이어에 클리핑 적용
+layer.setTileClippingAlpha(0.3); // 잔상 알파(0 지움 / 0~1 잔상 / 1 클리핑 안 함)
+```
+- 잔상은 가장 앞면 한 겹만 그려 내부 구조가 여러 겹 겹쳐 보이지 않습니다. 모든 면을 누적해 보려면 WBOIT를 사용합니다.
+```javascript
+Module.getOption().setEnableWBOIT(true);
+```
+- 잔상 알파값이 0인 경우에는 보이지 않는 면이 선택되지 않도록 수정했습니다.
+
+#### 2. 고지대 건물 레이어 미표시 현상 수정 [(이슈 #629)](https://github.com/EgisCorp/XDWorld/issues/629)
+  * 지형이 높은 지역에서 건물 레이어가 카메라 방향에 따라 사라지던 현상을 수정하였습니다.
+
+#### 3. glTF TEXCOORD_1 이상 지원 [(이슈 #630)](https://github.com/EgisCorp/XDWorld/issues/630)
+- glTF 재질의 baseColorTexture.texCoord 속성에 지정된 텍스처 좌표 세트를 따르도록 수정하였습니다.
+
+#### 4. 대용량 GLB 삭제 후 다시 불러올 때 엔진이 중단되던 현상 수정 [(이슈 #631)](https://github.com/EgisCorp/XDWorld/issues/631)
+- 여러 노드가 같은 메시를 함께 쓰는 GLB 를 불러올 때, 노드마다 만든 메시 사본이 해제되지 않아 메모리가 쌓이던 문제를 수정하였습니다.
+
+#### 5. glTF(GLB) 반복 메시 인스턴싱 옵션 추가
+- 같은 메시를 여러 노드가 쓰는 경우 마지막 노드 위치 한 곳에만 표시되던 현상을 개선하기 위해 `loadFile` 에 `instancing` 옵션을 추가하였습니다.
+- `true` 로 설정하면 반복 메시를 한 번만 만들어 모든 노드 위치에 함께 그립니다. 기본값은 `false` 이며 기존과 같이 동작합니다.
+```javascript
+model.loadFile({
+    url: url,
+    type: "glb",
+    instancing: true // 같은 메시를 쓰는 모든 노드를 표시 (기본값 false)
+});
+```
+- 반복 배치된 메시는 클릭 선택, 그림자, 가시권 분석 대상에서 제외됩니다.
+
+
 ### 2.32.2 (2026/11/13)
 #### 1. 곡률 평면 텍스처 밝기 오류 ([이슈 #626](https://github.com/EgisCorp/XDWorld/issues/626))
   * `setCurvatureRect`로 생성한 평면에 텍스처를 올릴 때 색이 과하게 밝아져 하얗게 표출되던 문제를 수정했습니다.
