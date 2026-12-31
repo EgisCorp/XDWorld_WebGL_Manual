@@ -1087,6 +1087,9 @@ Module.getMap().setSelectColor(new Module.JSColor(255, 255, 0, 0));
 | ------ | ---------------------------------- | -------------------------- |
 | object | [JSObject](../object/jsobject3d.md) | 선택 상태로 추가할 오브젝트. |
 
+* Note
+  * object에 [JSTileBuilding](../object/jstilebuilding.md)을 입력하면 해당 건물이 선택에 추가됩니다(`2.34.1+`).
+
 {% endtab %}
 {% tab title="Template" %}
 
@@ -1112,6 +1115,8 @@ Module.getMap().addSelectObject(object);
 -   Return
     -   object: 인덱스에 해당하는 오브젝트.
     -   null: 선택된 오브젝트가 없거나 index가 유효 범위를 벗어난 경우.
+-   Note
+    -   3D Tiles 건물인 경우 [JSTileBuilding](../object/jstilebuilding.md)을 반환합니다(`2.34.1+`).
 
 {% endtab %}
 {% tab title="Template" %}
@@ -1134,6 +1139,8 @@ Module.getMap().addSelectObject(object);
 
 -   Return
     -   array: `{ key: string, object: object }` 형태 항목의 배열.
+-   Note
+    -   3D Tiles 건물인 경우 key는 타일의 고유 명칭, object는 [JSTileBuilding](../object/jstilebuilding.md)이며 batchId, name이 추가됩니다(`2.34.1+`).
 
 {% endtab %}
 {% tab title="Template" %}
@@ -1834,6 +1841,8 @@ Module.getMap().ClearMap();
 -   Return
     -   object: 선택된 오브젝트.
     -   null: 선택된 오브젝트가 없는 경우.
+-   Note
+    -   3D Tiles 건물인 경우 [JSTileBuilding](../object/jstilebuilding.md)을 반환합니다(`2.34.1+`).
 
 {% endtab %}
 {% tab title="Template" %}
@@ -2204,6 +2213,10 @@ Module.getMap().setWaterFallParticleCount("waterfall01", 1000);
 
 -   Return
     -   [JSObject](../object/jsobject3d.md): 시설물 객체.
+-   Note
+    -   3D Tiles 건물이 선택된 경우 [JSTileBuilding](../object/jstilebuilding.md)을 반환합니다(`2.34.1+`). 이전 버전에서는 건물이 포함된 타일 전체를 반환했습니다.
+    -   선택된 건물의 타일이 필요하면 [getSelectedTileFeature](../layer/jslayer.md#getselectedtilefeature-tilefeature)의 tileKey를 [keyAtObject](../layer/jslayer.md#keyatobject-name-jsobject)에 입력합니다.
+    -   object에 [JSTileBuilding](../object/jstilebuilding.md)을 입력하면 해당 건물만 선택됩니다(`2.34.1+`).
 
 {% endtab %}
 {% tab title="Template" %}

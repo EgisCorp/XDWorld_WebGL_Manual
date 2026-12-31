@@ -112,6 +112,7 @@
   * [JSSolarPanel](object/jssolarpanel.md)
   * [JSSurfaceGraph](object/jssurfacegraph.md)
   * [JSSymbol](object/jssymbol.md)
+  * [JSTileBuilding](object/jstilebuilding.md)
   * [JSTimeSeriesObject](object/jstimeseriesobject.md)
   * [JSTraceTarget](object/jstracetarget.md)
   * [JSTyphoon](object/jstyphoon.md)

@@ -117,6 +117,8 @@ layer.clearWMSCache();
 * Return
   * result>0 : 레이어에 포함된 객체 수.
   * -1 : 레이어에 포하된 객체가 없는 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 수가 아니라 로드된 타일 수를 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -159,6 +161,8 @@ layer.clearWMSCache();
   * 실패 조건
     * 레이어가 없는 경우.
     * 레이어에 포함된 객체 수가 0인 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 키(`3DT|레이어|N|이름`)를 구분자 "#"로 이어 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -183,6 +187,8 @@ layer.clearWMSCache();
   * 실패 조건
     * 사용자 레이어에 포함된 객체 수가 0인 경우.
     * 서비스 레이어인 경우(서비스 레이어에서 객체는 Tile에 종속)
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 로드된 타일의 고유 명칭 목록을 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -211,6 +217,9 @@ layer.clearWMSCache();
   * return : 반환 실패.
   * 실패 조건
     * 폴리곤을 구성하는 좌표가 3개 미만인 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. id는 건물 키(`3DT|레이어|N|이름`) 배열이며, 중심이 범위 안에 있는 건물을 반환합니다. 숨긴 건물은 제외됩니다.
+  * 판정 방식을 지정하려면 [getTileFeaturesInBoundary](jslayer.md#gettilefeaturesinboundary-parameter-object)를 사용합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -343,6 +352,8 @@ console.log(objects.id);
     * 레이어가 없는 경우.
     * 지구본 타일 기반 레이어가 아닌 경우.
     * 입력값(objkey)을 갖는 객체가 레이어에 등록되어 있지 않은 경우(타일 로드 시점에 등록되므로 아직 로드되지 않은 타일의 객체는 조회되지 않음).
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 이름, 건물 키, 타일 고유 명칭을 입력할 수 있습니다. idx, idy 대신 tileKey(타일의 콘텐츠 URL)와 batchId(건물을 입력한 경우)를 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -660,6 +671,8 @@ var bVisible = layer.getType();
   * 실패 조건
     * 입력 변수 index가 레이어에 포함된 객체 목록의 범위를 초과하는 경우(0보다 작거나 목록의 개체 수보다 큰 경우).
     * 레이어의 포함 객체 수가 0인 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 로드된 타일을 반환합니다. 건물이 필요하면 [keyAtObject](jslayer.md#keyatobject-name-jsobject)를 사용합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -687,6 +700,8 @@ var bVisible = layer.getType();
     * 동일한 고유 명칭 객체가 없는 경우.
     * 입력 변수 name 문자열 데이터가 없는 경우.
     * 레이어의 포함 객체 수가 0인 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 이름 또는 건물 키(`3DT|레이어|N|이름`)를 입력하면 [JSTileBuilding](../object/jstilebuilding.md)을, 타일 고유 명칭을 입력하면 타일 객체를 반환합니다. 로드되지 않은 건물은 null을 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -714,6 +729,8 @@ var bVisible = layer.getType();
   * "" : 반환 실패
   * 실패 조건
     * 객체 고유 명칭에 name이 포함된 객체가 없는 경우
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 이름에 name이 포함된 건물의 건물 키를 반환합니다. 여러 개이면 이름이 가장 앞선 건물입니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1015,6 +1032,8 @@ layer.setLevelWMS(10, 12);
 * Sample
   * function init 참조.
   * [Sandbox\_Parabolic Line](https://sandbox.egiscloud.com/code/main.do?id=object_line_arc)
+* Note
+  * 3D Tiles 레이어에서는 적용되지 않으며 콘솔에 안내가 출력됩니다. [setMaxGeometricError](jslayer.md#getmaxgeometricerror-setmaxgeometricerror-value-number)를 사용합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1623,7 +1642,7 @@ layer.addObjects([object1, object2, object3]);
 
 > 지정한 객체 고유 명칭 목록에 대해 색상을 일괄 설정합니다.
 >
-> 건물(Real3D) 타입 서비스 레이어에서 사용할 수 있습니다.
+> 건물(Real3D) 타입 서비스 레이어, 3D Tiles 레이어에서 사용할 수 있습니다.
 
 {% tabs %}
 {% tab title="Information" %}
@@ -1641,6 +1660,8 @@ layer.addObjects([object1, object2, object3]);
     * 사용자 레이어인 경우.
 * Note
   * 이미 등록된 객체 고유 명칭인 경우 심플/텍스처 모드에 해당하는 색상값만 갱신합니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. objectKeyList에는 건물 이름 또는 건물 키(`3DT|레이어|N|이름`)를 입력합니다. 아직 로드되지 않은 건물도 로드될 때 적용됩니다.
+  * 3D Tiles 레이어에서 색상의 알파는 투명도입니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1664,6 +1685,8 @@ layer.setObjectColorListByKey(true, color, ["obj_key_1", "obj_key_2"]);
   * 실패 조건
     * 레이어가 없는 경우.
     * 사용자 레이어인 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1703,7 +1726,7 @@ layer.clearObjectColorList();
 
 > Real3D(건물) 레이어의 셰이더 타입을 설정합니다.
 >
-> Real3D 레이어에서만 사용할 수 있습니다.
+> Real3D, 3D Tiles 레이어에서 사용할 수 있습니다.
 
 {% tabs %}
 {% tab title="Information" %}
@@ -1716,10 +1739,11 @@ layer.clearObjectColorList();
   * false : 설정 실패.
   * 실패 조건
     * 레이어가 없는 경우.
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 이미 로드된 타일 내 모든 객체에도 즉시 반영됩니다.
   * 범위를 벗어난 값(0 미만 또는 10 초과)은 0으로 보정됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 그림자, 클리핑, [setTileCutHeight](jslayer.md#settilecutheight-parameter-boolean), 제외 영역, 심플 모드, 반투명과 함께 사용하면 효과 없이 표시됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1829,7 +1853,7 @@ layer.reloadTiles();
 
 > Real3D(건물) 레이어 심플 모드의 외곽 라인 렌더링 여부를 설정합니다.
 >
-> Real3D 레이어에서만 사용할 수 있습니다.
+> Real3D, 3D Tiles 레이어에서 사용할 수 있습니다.
 
 * 지원버전 : `2.2.3+`
 
@@ -1843,9 +1867,10 @@ layer.reloadTiles();
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 이미 로드된 객체에도 즉시 반영됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1858,7 +1883,7 @@ layer.reloadTiles();
 
 > Real3D(건물) 레이어 심플 모드 외곽 라인 색상을 설정합니다.
 >
-> Real3D 레이어에서만 사용할 수 있습니다.
+> Real3D, 3D Tiles 레이어에서 사용할 수 있습니다.
 
 * 지원버전 : `2.2.3+`
 
@@ -1872,7 +1897,9 @@ layer.reloadTiles();
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -1885,7 +1912,7 @@ layer.reloadTiles();
 
 > Real3D(건물) 레이어 외곽 라인 두께를 설정합니다.
 >
-> Real3D 레이어에서만 사용할 수 있습니다.
+> Real3D, 3D Tiles 레이어에서 사용할 수 있습니다.
 
 * 지원버전 : `2.2.3+`
 
@@ -1899,7 +1926,9 @@ layer.reloadTiles();
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2094,6 +2123,8 @@ layer.reloadTiles();
   * 실패 조건
     * ratio가 0보다 작은 경우.
     * Real3D 레이어가 아닌 경우.
+* Note
+  * 3D Tiles 레이어에서는 적용되지 않습니다(false 반환). [setMaxGeometricError](jslayer.md#getmaxgeometricerror-setmaxgeometricerror-value-number)를 사용합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2250,7 +2281,7 @@ layer.setImpostorMinVertex(200);
 | Name         | Type                           | Description                                              |
 | ------------ | ------------------------------ | ------------------------------------------------------------ |
 | checkString  | string                          | 비교할 문자열.                                              |
-| compareType  | number                          | 비교 방식(내부 정의값).                                      |
+| compareType  | number                          | 0: 포함, 1: 포함하지 않음, 2: 같음.                                      |
 | color        | [JSColor](../core/jscolor.md)  | 설정할 메쉬 색상.                                            |
 | isSimpleMode | boolean                         | true: 심플 모드 색상 설정, false: 텍스처 모드 색상 설정.     |
 
@@ -2258,9 +2289,10 @@ layer.setImpostorMinVertex(200);
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 이미 로드된 타일 내 객체에도 즉시 반영됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 이름과 비교합니다. 나중에 로드되는 타일에도 적용됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2288,9 +2320,10 @@ layer.setImpostorMinVertex(200);
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 목록 중 실제 레이어에 존재하는 객체에 대해서만 적용됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 이름과 비교합니다. 나중에 로드되는 타일에도 적용됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2317,9 +2350,10 @@ layer.setImpostorMinVertex(200);
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 이미 로드된 타일 내 객체에도 즉시 반영됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 이름과 비교합니다. [setRenderReal3dEdgeLine](jslayer.md#setrenderreal3dedgeline-set-boolean)이 true일 때 표시됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2339,16 +2373,17 @@ layer.setImpostorMinVertex(200);
 | Name        | Type    | Description                    |
 | ----------- | ------- | ---------------------------------- |
 | checkString | string  | 비교할 파일 이름 문자열.           |
-| compareType | number  | 비교 방식(내부 정의값).            |
+| compareType | number  | 0: 포함, 1: 포함하지 않음, 2: 같음.            |
 | visible     | boolean | true: 가시화, false: 비가시화.     |
 
 * Return
   * true : 설정 성공.
   * false : 설정 실패.
   * 실패 조건
-    * Real3D 레이어가 아닌 경우.
+    * Real3D, 3D Tiles 레이어가 아닌 경우.
 * Note
   * 이미 로드된 타일 내 객체에도 즉시 반영됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 파일 이름 대신 건물 이름과 비교합니다. 나중에 로드되는 타일에도 적용됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2367,6 +2402,8 @@ layer.setImpostorMinVertex(200);
 {% tab title="Information" %}
 * Return
   * true : 초기화 성공.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2395,6 +2432,8 @@ layer.setImpostorMinVertex(200);
     * Real3D 레이어(또는 XDO 패킹 레이어)가 아닌 경우.
     * 레이어에 객체가 없는 경우.
     * 입력값(objectKey)을 갖는 오브젝트가 없는 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. objectKey에는 건물 이름 또는 건물 키(`3DT|레이어|N|이름`)를 입력합니다. height는 해발 고도입니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2423,6 +2462,8 @@ layer.setImpostorMinVertex(200);
     * Real3D 레이어(또는 XDO 패킹 레이어)가 아닌 경우.
     * 레이어에 객체가 없는 경우.
     * 입력값(objectKey)을 갖는 오브젝트가 없는 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. objectKey에는 건물 이름 또는 건물 키(`3DT|레이어|N|이름`)를 입력합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2457,6 +2498,8 @@ layer.setImpostorMinVertex(200);
     * 입력값(objectKey)을 갖는 오브젝트가 없는 경우.
 * Note
   * option에 없는 필드는 변경하지 않고 이전 값을 그대로 유지합니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. objectKey에는 건물 이름 또는 건물 키(`3DT|레이어|N|이름`)를 입력합니다. height는 해발 고도이며, 생략하면 이전 값을 유지합니다. 높이를 한 번도 설정하지 않으면 잘리지 않습니다.
+  * 3D Tiles 레이어에서 alpha 기본값은 0.3, lineWidth 기본값은 0.1입니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2710,6 +2753,8 @@ layer.setOctreeLoadCallback(function() {
   * [] : 반환 실패.
   * 실패 조건
     * 지구본 타일 기반 레이어 또는 옥트리 구조 레이어가 아닌 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물이 아니라 로드된 타일 목록을 반환합니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2905,6 +2950,8 @@ layer.setMouseHover(true);
   * 실패 조건
     * 지구본 타일 기반 레이어 또는 옥트리 구조 레이어가 아닌 경우.
     * 화면 영역 내 시야에 들어온 객체가 없는 경우.
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 화면 영역 안의 건물 목록을 반환합니다. objectKey는 건물 키(`3DT|레이어|N|이름`)이며, tileKey, batchId, name(이름이 있는 경우)이 추가됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -2990,6 +3037,7 @@ let objects = layer.getObjectInScreenRect(100, 100, 500, 500);
     * 유효 좌표 개수가 3개 미만인 경우.
 * Note
   * [boundaryLimit](jslayer.md#properties) 속성과 함께 사용되어 요청 범위를 제한합니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -3313,6 +3361,8 @@ layer.setBounderyBox({
 * Sample
   * function showGrid 참조.
   * [Sandbox\_Grid (2D)](https://sandbox.egiscloud.com/code/main.do?id=object_grid_2d)
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 시점에서 건물 중심까지의 거리로 건물 단위로 숨기며, 숨은 건물은 선택되지 않습니다. 호출한 레이어에만 적용됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -3458,6 +3508,9 @@ layer.setName(“WMSLayer2”);
 | maxLon | number | 최대 경도값(degrees 단위). |
 | minLat | number | 최소 위도값(degrees 단위). |
 | maxLat | number | 최대 위도값(degrees 단위). |
+
+* Note
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 건물 중심이 범위 밖이면 숨깁니다. 나중에 로드되는 타일에도 적용되며, 다시 호출하면 새 범위로 바뀝니다. `(-180, 180, -90, 90)`을 입력하면 해제됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -4006,6 +4059,7 @@ layer.setTileFeatureIdentityKey("");        // 끄기
 * Note
   * 콜백 함수는 JavaScript 함수 객체로 전달되어야 합니다.
   * 콜백은 각 타일 로드 완료 시마다 실행됩니다.
+  * 3D Tiles 레이어 지원버전 : `2.34.1+`. 콜백에 `{ layerName, layerType, tileKey, objectList, features }`를 전달합니다. features는 타일 안 건물 목록(`{ objectKey, batchId, name }`)이며, 같은 건물이 LOD 타일마다 다시 전달됩니다.
 {% endtab %}
 
 {% tab title="Template" %}
@@ -4641,6 +4695,581 @@ let ok = layer.setTileExcludeArea({
 {% tab title="Template" %}
 ```javascript
 layer.clearTileExcludeArea();
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileSimpleMode(mode) → boolean
+
+> 3D Tiles 레이어의 심플 모드를 설정합니다. 텍스처 없이 단색 또는 높이 그라데이션으로 표시합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name | Type   | Description                                                       |
+| ---- | ------ | ----------------------------------------------------------------- |
+| mode | number | <p>0: 끔(기본값).<br>1: 단색.<br>2: 높이 그라데이션.</p>           |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패.
+  * 실패 조건
+    * 3D Tiles 레이어가 아닌 경우.
+    * `mode`가 0~2 범위를 벗어난 경우.
+* Note
+  * 단색은 [setTileSimpleModeColor](jslayer.md#settilesimplemodecolor-r-g-b-boolean)로, 그라데이션 구간은 [setTileHeightColorRange](jslayer.md#settileheightcolorrange-min-max-boolean)로 지정합니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileSimpleModeColor(220, 220, 220);
+layer.setTileSimpleMode(1);
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileSimpleModeColor(r, g, b) → boolean
+
+> 3D Tiles 레이어의 심플 모드 색상을 설정합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name | Type   | Description          |
+| ---- | ------ | -------------------- |
+| r    | number | 빨강 값(0~255).      |
+| g    | number | 초록 값(0~255).      |
+| b    | number | 파랑 값(0~255).      |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패.
+  * 실패 조건
+    * 3D Tiles 레이어가 아닌 경우.
+* Note
+  * 0~255 범위를 벗어난 값은 범위 안으로 보정됩니다. 기본값은 흰색(255, 255, 255)입니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileSimpleModeColor(220, 220, 220);
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileHeightColorRange(min, max) → boolean
+
+> 3D Tiles 레이어의 심플 모드 2(높이 그라데이션)에서 사용할 고도 구간을 설정합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name | Type   | Description                 |
+| ---- | ------ | --------------------------- |
+| min  | number | 구간의 최저 고도(meters 단위). |
+| max  | number | 구간의 최고 고도(meters 단위). |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패.
+  * 실패 조건
+    * 3D Tiles 레이어가 아닌 경우.
+    * `min`, `max`가 유한한 수가 아닌 경우.
+    * `max`가 `min`보다 크지 않은 경우.
+* Note
+  * `(0, 0)`은 구간 해제입니다. 구간이 없으면 심플 모드 2도 단색(모드 1)으로 표시됩니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileHeightColorRange(20, 120);
+layer.setTileSimpleMode(2);
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileFeatureHidden(parameter) → boolean
+
+> 배치 테이블 속성 값이 조건에 맞는 건물(feature)을 숨깁니다. 용도별, 층별 가시화 등에 사용합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name      | Type              | Description                                                                        |
+| --------- | ----------------- | ---------------------------------------------------------------------------------- |
+| parameter | object            | 숨김 조건.                                                                         |
+| ↳ key     | string            | 비교할 배치 테이블 속성 이름.                                                      |
+| ↳ values  | array(string)     | 비교할 값 목록. 하나라도 맞으면 숨깁니다. 빈 문자열은 건너뜁니다.                  |
+| ↳ match   | string (optional) | <p>비교 방식.<br>"exact": 같음(기본값).<br>"contains": 포함.<br>"startsWith": 앞부분 일치.</p> |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패. 콘솔에 사유가 출력되며 기존 숨김 조건은 유지됩니다.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * `key`가 없거나 빈 문자열인 경우.
+    * `values`가 배열이 아니거나 사용할 수 있는 값이 없는 경우.
+    * `match`가 위 세 값이 아닌 경우.
+* Note
+  * 조건은 레이어에 하나이며, 다시 호출하면 이전 조건을 대체합니다.
+  * 나중에 로드되는 타일에도 적용됩니다.
+  * 숨긴 건물은 선택과 분석에서도 제외됩니다.
+  * 인스턴스 메시(i3dm), 점구름, Gaussian Splatting에는 적용되지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileFeatureHidden({
+    key: "name",
+    values: ["B001"],
+    match: "startsWith"
+});
+```
+{% endtab %}
+{% endtabs %}
+
+### clearTileFeatureHidden()
+
+> [setTileFeatureHidden](jslayer.md#settilefeaturehidden-parameter-boolean)으로 설정한 숨김 조건을 해제합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+* Return
+  * 반환값 없음. 3D Tiles 레이어가 아니면 아무 동작도 하지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.clearTileFeatureHidden();
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileFeatureColor(parameter) → boolean
+
+> 배치 테이블 속성 값이 조건에 맞는 건물(feature)에 색상을 적용합니다. 용도별, 연도별 색 구분 등에 사용합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name      | Type                          | Description                                                                        |
+| --------- | ----------------------------- | ---------------------------------------------------------------------------------- |
+| parameter | object                        | 색상 조건.                                                                         |
+| ↳ key     | string                        | 비교할 배치 테이블 속성 이름.                                                      |
+| ↳ values  | array(string)                 | 비교할 값 목록. 하나라도 맞으면 색을 적용합니다. 빈 문자열은 건너뜁니다.           |
+| ↳ match   | string (optional)             | <p>비교 방식.<br>"exact": 같음(기본값).<br>"contains": 포함.<br>"startsWith": 앞부분 일치.</p> |
+| ↳ color   | [JSColor](../core/jscolor.md) | 적용할 색상. 알파는 색의 세기이며 255이면 완전히 덮습니다.                         |
+| ↳ mode    | string (optional)             | <p>"fill": 텍스처 없이 색으로 덮음(기본값).<br>"tint": 텍스처에 색을 곱함.</p>     |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패. 콘솔에 사유가 출력되며 기존 색상 조건은 유지됩니다.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * `key`, `values`, `match`가 올바르지 않은 경우([setTileFeatureHidden](jslayer.md#settilefeaturehidden-parameter-boolean)과 같은 규칙).
+    * `color`가 없거나 알파가 0인 경우.
+    * `mode`가 위 두 값이 아닌 경우.
+    * 조건이 이미 32개인 경우.
+* Note
+  * 조건은 여러 개를 함께 사용할 수 있으며, 한 건물이 여러 조건에 맞으면 나중에 추가한 색이 위에 표시됩니다.
+  * `key`, `values`, `match`가 같은 조건으로 다시 호출하면 색상과 `mode`만 변경됩니다.
+  * 조건 하나만 지우는 기능은 없습니다. [clearTileFeatureColor](jslayer.md#cleartilefeaturecolor)로 전체를 해제한 뒤 다시 설정합니다.
+  * 나중에 로드되는 타일에도 적용됩니다.
+  * 인스턴스 메시(i3dm), 점구름, Gaussian Splatting에는 적용되지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileFeatureColor({
+    key: "name",
+    values: ["B001"],
+    match: "startsWith",
+    color: new Module.JSColor(255, 255, 80, 0),
+    mode: "tint"
+});
+```
+{% endtab %}
+{% endtabs %}
+
+### clearTileFeatureColor()
+
+> [setTileFeatureColor](jslayer.md#settilefeaturecolor-parameter-boolean)로 설정한 색상 조건을 모두 해제합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+* Return
+  * 반환값 없음. 3D Tiles 레이어가 아니면 아무 동작도 하지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.clearTileFeatureColor();
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileCutHeight(parameter) → boolean
+
+> 레이어 전체를 지정한 해발 고도에서 수평으로 잘라 윗부분을 지우거나 반투명하게 표시합니다.
+>
+> 건물 하나만 자르려면 [cutReal3d](jslayer.md#cutreal3d-objectkey-option-boolean)를 사용합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name        | Type                                     | Description                                                                    |
+| ----------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| parameter   | object                                   | 절단 옵션.                                                                     |
+| ↳ height    | number                                   | 절단 기준 해발 고도(meters 단위).                                              |
+| ↳ alpha     | number (optional, 기본값 0)              | 잘린 윗부분의 투명도. 0이면 지우고, 0보다 크고 1보다 작으면 반투명하게 표시합니다. |
+| ↳ lineColor | [JSColor](../core/jscolor.md) (optional) | 단면선 색상. 기본값은 빨강이며 알파는 사용하지 않습니다.                       |
+| ↳ lineWidth | number (optional, 기본값 0.3)            | 단면선 두께(meters 단위). 0이면 단면선을 그리지 않습니다.                      |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패. 콘솔에 사유가 출력되며 기존 설정은 유지됩니다.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * `height`가 없거나 유한한 수가 아닌 경우.
+    * `alpha`가 0 이상 1 미만이 아닌 경우.
+    * `lineWidth`가 음수이거나 유한한 수가 아닌 경우.
+    * `lineColor` 형식이 올바르지 않은 경우.
+* Note
+  * 화면 표시에만 적용됩니다. 그림자와 가시권 분석은 자르지 않은 형상을 사용합니다.
+  * 인스턴스 메시(i3dm), 점구름, Gaussian Splatting에는 적용되지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileCutHeight({
+    height: 50,
+    alpha: 0.3,
+    lineColor: new Module.JSColor(255, 255, 0, 0),
+    lineWidth: 0.5
+});
+```
+{% endtab %}
+{% endtabs %}
+
+### clearTileCutHeight()
+
+> [setTileCutHeight](jslayer.md#settilecutheight-parameter-boolean)로 설정한 절단을 해제합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+* Return
+  * 반환값 없음. 3D Tiles 레이어가 아니면 아무 동작도 하지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.clearTileCutHeight();
+```
+{% endtab %}
+{% endtabs %}
+
+### getTileFeaturesInBoundary(parameter) → object
+
+> 경위도 폴리곤 범위에 속하는 건물(feature)의 식별 값 목록을 반환합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name       | Type                 | Description                                                                                         |
+| ---------- | -------------------- | --------------------------------------------------------------------------------------------------- |
+| parameter  | object               | 조회 조건.                                                                                          |
+| ↳ boundary | array(array(number)) | 폴리곤 좌표 배열(각 원소 `[lon, lat]`, 3개 이상 필요).                                              |
+| ↳ mode     | string (optional)    | <p>판정 방식.<br>"intersect": 범위와 겹침(기본값).<br>"center": 건물 중심이 범위 안.<br>"contain": 건물 전체가 범위 안.</p> |
+| ↳ key      | string (optional)    | 식별 값으로 사용할 속성 이름. 생략하면 [getTileFeatureIdentityKey](jslayer.md#gettilefeatureidentitykey-settilefeatureidentitykey-key-string)의 값(기본값 "name")을 사용합니다. |
+
+* Return
+  * object : 조회 성공.
+    * | Name     | Type          | Description                                                                 |
+      | -------- | ------------- | --------------------------------------------------------------------------- |
+      | key      | string        | 식별 값으로 사용한 속성 이름.                                               |
+      | mode     | string        | 적용된 판정 방식.                                                           |
+      | id       | array(string) | 식별 값 목록(중복 없음, 사전순).                                            |
+      | tiles    | number        | 판정한 타일 수.                                                             |
+      | features | number        | 판정한 건물 수.                                                             |
+      | skipped  | object        | 건너뛴 수. `noKey`(식별 값 없음), `hidden`(숨김), `excluded`(제외 영역), `notSelectableTiles`(선택 불가 타일), `noTableTiles`(배치 테이블 없는 타일), `noVertexTiles`(정점 없는 타일). |
+  * null : 조회 실패. 콘솔에 사유가 출력됩니다.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * `boundary`가 배열이 아니거나, 서로 다른 점이 3개 미만이거나, 좌표가 경위도 범위를 벗어난 경우.
+    * `mode`가 위 세 값이 아닌 경우.
+    * `key`를 생략했는데 레이어의 식별 속성 이름이 해제되어 있는 경우.
+* Note
+  * 카메라와 상관없이 로드된 타일 전체에서 찾습니다. 아직 로드되지 않은 타일의 건물은 포함되지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+let result = layer.getTileFeaturesInBoundary({
+    boundary: [
+        [126.9024, 37.4318],
+        [126.9054, 37.4318],
+        [126.9054, 37.4348],
+        [126.9024, 37.4348]
+    ],
+    mode: "center"
+});
+
+if (result) {
+    console.log(result.id.length, result.id);
+}
+```
+{% endtab %}
+{% endtabs %}
+
+### getTileFeatureSliceEdge(parameter) → object
+
+> 건물(feature) 하나를 지정한 높이에서 수평으로 자른 단면의 외곽선(edge) 좌표를 계산하여 반환합니다.
+>
+> 반환 형식은 [JSReal3D.getFloorSliceEdge](../object/jsreal3d.md#getfloorsliceedge-height-object)와 같습니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name      | Type              | Description                                                                         |
+| --------- | ----------------- | ----------------------------------------------------------------------------------- |
+| parameter | object            | 단면 조건.                                                                          |
+| ↳ height  | number            | 건물 바닥에서 단면까지의 높이(meters 단위).                                         |
+| ↳ value   | string (optional) | 건물 식별 값. 생략하면 이 레이어에서 선택된 건물을 사용합니다.                      |
+| ↳ key     | string (optional) | 식별 속성 이름. 생략하면 [getTileFeatureIdentityKey](jslayer.md#gettilefeatureidentitykey-settilefeatureidentitykey-key-string)의 값(기본값 "name")을 사용합니다. |
+
+* Return
+  * object : 반환 성공.
+    * header
+      * minLon, minLat, maxLon, maxLat: 단면 외곽선의 경위도 범위.
+      * cutHeight: 입력한 height 값.
+      * location: 건물 중심 좌표( {lon, lat, alt} ).
+      * elevation: 건물의 최소/최대 고도( {min, max} ).
+    * edge: 단면 외곽선을 구성하는 선분(edge) 목록. 각 항목은 `[lon, lat, alt, lon, lat, alt]` 형태의 배열입니다.
+  * null : 반환 실패. 콘솔에 사유가 출력됩니다.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * `height`가 없거나 유한한 수가 아닌 경우.
+    * `value`를 생략했는데 선택된 건물이 없는 경우.
+    * 화면에 그려진 타일에 해당 건물이 없는 경우.
+    * `height`가 건물 높이를 벗어난 경우.
+* Note
+  * 화면에 그려진 타일의 형상을 사용하므로 카메라 거리에 따라 정밀도가 달라집니다.
+  * 층 경계보다 층 중간 높이로 자르는 것이 안전합니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+let result = layer.getTileFeatureSliceEdge({ height: 10, value: "B001DS47263730_00.3ds" });
+if (result) {
+    console.log(result.header.cutHeight, result.edge);
+}
+```
+{% endtab %}
+{% endtabs %}
+
+### getTileFeatureOutterVector(parameter, alt, heading, extendDist) → object
+
+> 건물(feature) 중심에서 지정한 높이와 방위각 방향으로 진행했을 때 외벽과 만나는 지점, 그 지점의 법선(normal), 법선 방향으로 연장한 지점을 반환합니다.
+>
+> 반환 형식은 [JSReal3D.getOutterVector](../object/jsreal3d.md#getouttervector-alt-heading-extenddist-object)와 같습니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name       | Type   | Description                                                      |
+| ---------- | ------ | ---------------------------------------------------------------- |
+| parameter  | object | 대상 건물. `{ tileKey: string, batchId: number }` 객체.          |
+| ↳ tileKey  | string | 피킹 결과의 `tileKey`(타일의 콘텐츠 URL).                        |
+| ↳ batchId  | number | 피킹 결과의 최상위 `batchId`.                                    |
+| alt        | number | 건물 바닥에서의 높이(meters 단위).                               |
+| heading    | number | 진행 방향(방위각, 북쪽 0도, 시계 방향).                          |
+| extendDist | number | 벽면 교차 지점에서 법선 방향으로 연장할 거리(meters 단위).       |
+
+* Return
+  * object : 반환 성공.
+    * wallpos: 외벽과 만나는 지점의 좌표( {lon, lat, alt} ).
+    * normal: 교차 지점의 법선 벡터( {x, y, z} ).
+    * realpos: wallpos에서 법선 방향으로 extendDist 만큼 연장한 지점의 좌표( {lon, lat, alt} ).
+  * null : 반환 실패.
+  * 실패 조건
+    * 월드가 초기화되지 않은 경우.
+    * 3D Tiles 레이어가 아닌 경우.
+    * 입력값의 형식이 올바르지 않은 경우.
+    * `tileKey`에 해당하는 타일이나 `batchId`에 해당하는 건물이 없는 경우.
+    * 외벽과의 교차점을 찾지 못한 경우.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+// 선택된 건물의 동쪽 외벽에서 5m 떨어진 지점
+let feature = layer.getSelectedTileFeature();
+if (feature) {
+    let result = layer.getTileFeatureOutterVector(feature, 10, 90, 5);
+    if (result) {
+        console.log(result.wallpos, result.normal, result.realpos);
+    }
+}
+```
+{% endtab %}
+{% endtabs %}
+
+### setTileAnalysisTarget(parameter) → boolean
+
+> 배치 테이블 속성 값이 조건에 맞는 건물(feature)을 그림자, 일조 분석에서 그늘을 만드는 대상으로 지정합니다.
+>
+> 화면 표시에는 영향이 없습니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name      | Type              | Description                                                                        |
+| --------- | ----------------- | ---------------------------------------------------------------------------------- |
+| parameter | object            | 대상 조건.                                                                         |
+| ↳ key     | string            | 비교할 배치 테이블 속성 이름.                                                      |
+| ↳ values  | array(string)     | 비교할 값 목록. 빈 문자열은 건너뜁니다.                                            |
+| ↳ match   | string (optional) | <p>비교 방식.<br>"exact": 같음(기본값).<br>"contains": 포함.<br>"startsWith": 앞부분 일치.</p> |
+
+* Return
+  * true : 설정 성공.
+  * false : 설정 실패. 콘솔에 사유가 출력됩니다.
+  * 실패 조건
+    * [setTileFeatureHidden](jslayer.md#settilefeaturehidden-parameter-boolean)과 같습니다.
+* Note
+  * 조건은 레이어에 하나이며, 다시 호출하면 이전 조건을 대체합니다.
+  * 분석을 실행할 때 화면에 그려진 타일의 건물만 사용됩니다.
+  * [setTileAnalysisObstacle](jslayer.md#gettileanalysisobstacle-settileanalysisobstacle-use-boolean)이 true(기본값)이면 지정하지 않은 건물도 자동으로 분석에 포함됩니다. 지정한 건물만 사용하려면 false로 설정합니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileAnalysisTarget({
+    key: "name",
+    values: ["B001DS47263730_00.3ds"]
+});
+console.log(layer.getTileAnalysisTargetCount());
+```
+{% endtab %}
+{% endtabs %}
+
+### clearTileAnalysisTarget()
+
+> [setTileAnalysisTarget](jslayer.md#settileanalysistarget-parameter-boolean)으로 지정한 분석 대상을 해제합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+* Return
+  * 반환값 없음. 3D Tiles 레이어가 아니면 아무 동작도 하지 않습니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.clearTileAnalysisTarget();
+```
+{% endtab %}
+{% endtabs %}
+
+### getTileAnalysisTargetCount() → number
+
+> [setTileAnalysisTarget](jslayer.md#settileanalysistarget-parameter-boolean)으로 지정한 조건에 맞는 건물 중 현재 화면에 그려진 타일에 있는 건물 수를 반환합니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.33.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+* Return
+  * number : 건물 수. 3D Tiles 레이어가 아니거나 화면에 그려진 대상이 없으면 0.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+let count = layer.getTileAnalysisTargetCount();
+```
+{% endtab %}
+{% endtabs %}
+
+### getTileAnalysisObstacle(), setTileAnalysisObstacle(use) → boolean
+
+> 3D Tiles 레이어의 건물을 분석의 장애물(가림, 그늘)로 사용할지 설정합니다. 기본값은 true입니다.
+>
+> 가시권, 선 가시권, 전파(Cell Plan), 레이더 가시권, 일조, 그림자 격자 분석에 적용됩니다. 화면 표시에는 영향이 없습니다.
+>
+> 3D Tiles 레이어에서만 사용할 수 있습니다.
+
+* 지원버전 : `2.34.1+`
+
+{% tabs %}
+{% tab title="Information" %}
+| Name | Type    | Description                                                             |
+| ---- | ------- | ----------------------------------------------------------------------- |
+| use  | boolean | <p>true: 분석 장애물로 사용(기본값).<br>false: 분석에서 제외.</p>        |
+
+* Return
+  * true : 분석 장애물로 사용하는 상태.
+  * false : 분석에서 제외한 상태 또는 3D Tiles 레이어가 아닌 경우.
+* Note
+  * 이미 만든 분석 결과는 바뀌지 않습니다. 다시 분석해야 반영됩니다.
+  * 로드된 타일의 건물만 사용되며, 숨긴 건물과 제외 영역 안의 건물은 포함되지 않습니다.
+  * 배치 테이블이 없는 타일(사진측량 메시, 점구름 등)은 장애물로 사용되지 않습니다.
+  * 건물이 많은 영역에서는 분석 시간이 늘어납니다. 지형만 분석하려면 false로 설정합니다.
+{% endtab %}
+
+{% tab title="Template" %}
+```javascript
+layer.setTileAnalysisObstacle(false);
+console.log(layer.getTileAnalysisObstacle());
 ```
 {% endtab %}
 {% endtabs %}
